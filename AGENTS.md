@@ -2,6 +2,12 @@
 
 This repo stores the macos-terminal skill for Terminal.app automation on macOS.
 
+## Public interface and internal backend
+
+- `scripts/commands/` is the only public command surface. Run commands from the repo root with paths like `scripts/commands/<entity>/<action>.sh`.
+- `scripts/applescripts/` is the internal backend. Do not call AppleScript files directly from skill instructions.
+- Only commands listed in `SKILL.md` are public. Other scripts may exist for internal use or legacy cleanup.
+
 ## Goal
 
 - Document AppleScript commands for Terminal.app accurately.
@@ -14,8 +20,8 @@ This repo stores the macos-terminal skill for Terminal.app automation on macOS.
 - `SKILL.md`: the skill contract and usage instructions for agents.
 - `README.md`: public project overview and installation notes.
 - `Makefile`: targets `dictionary-terminal`, `check`, `compile`, `test` (test-dictionary + test-smoke).
-- `scripts/window/count.applescript`, `run-script.applescript`, `close.applescript`, `bounds.applescript`, `name.applescript`, `miniaturized.applescript`, `zoomed.applescript`.
-- `scripts/tab/contents.applescript`, `history.applescript`, `busy.applescript`.
+- `scripts/applescripts/window/count.applescript`, `run-script.applescript`, `close.applescript`, `bounds.applescript`, `name.applescript`, `miniaturized.applescript`, `zoomed.applescript`.
+- `scripts/applescripts/tab/contents.applescript`, `history.applescript`, `busy.applescript`.
 - `tests/dictionary_contract.sh`: contract test against Terminal scripting dictionary.
 - `tests/smoke_terminal.sh`: smoke test for script layer (skips when Terminal not available).
 - `.github/workflows/ci-pr.yml`: PR validation, auto-merge, version bump, tag, and release flow.
