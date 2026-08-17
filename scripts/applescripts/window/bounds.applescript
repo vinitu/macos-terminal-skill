@@ -14,7 +14,8 @@ on run argv
 			set bounds of w to {(item 2 of argv) as integer, (item 3 of argv) as integer, (item 4 of argv) as integer, (item 5 of argv) as integer}
 			return "set"
 		else
-			return (bounds of w) as text
+			set b to bounds of w
+			return ((item 1 of b) as string) & "," & ((item 2 of b) as string) & "," & ((item 3 of b) as string) & "," & ((item 4 of b) as string)
 		end if
 	end tell
 end run
